@@ -46,6 +46,7 @@ smartphone photo ─► YOLOv5 muzzle detector ─► 300×300 square ROI ─►
 | Path | Contents |
 | --- | --- |
 | [`notebooks/MPALA_Clean_Pipeline.ipynb`](notebooks/MPALA_Clean_Pipeline.ipynb) | End-to-end notebook (Weeks 1–4 + live demo), with outputs |
+| [`notebooks/MPALA_Live_Demo.ipynb`](notebooks/MPALA_Live_Demo.ipynb) | Live demo: identify an uploaded muzzle photo, or enrol a new cow from 1–3 photos, using the trained models on Drive |
 | [`src/mpala_preprocess.py`](src/mpala_preprocess.py) | Memory-safe decoding, square ROI crop, CLAHE, unsharp mask, quality metrics |
 | [`src/mpala_split.py`](src/mpala_split.py) | Stratified `animal_id` splitter, known-herd holdout, leakage verifier |
 | [`src/mpala_data.py`](src/mpala_data.py) | `CattleMuzzleDataset` (per-animal folders), `ArrayDataset`, P×K sampler |
