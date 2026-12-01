@@ -1,7 +1,7 @@
 # MPALA: Muzzle Pattern Analysis & Livestock Authentication
 
 **DSA4050A Deep Learning for Computer Vision · Term Project · USIU-Africa**
-Lecturer: Dr. Edward Ombui · Team: **Weldesenbet Zeray** & **[Partner name]**
+Lecturer: Dr. Edward Ombui · Team: **Weldesenbet Zeray** & **Samuel Abraha**
 
 This project identifies individual cattle from a smartphone photo of the muzzle. The pipeline runs YOLO to find the muzzle, enhances it with CLAHE and an unsharp mask, and fine-tunes ImageNet backbones with weighted cross-entropy and triplet loss. Matching uses 128-d embeddings. A cow's muzzle bead and ridge pattern is as unique as a fingerprint, so this is a non-invasive alternative to ear tags and branding.
 
@@ -17,10 +17,15 @@ This project identifies individual cattle from a smartphone photo of the muzzle.
 | Automatic ROI: detection rate / mean IoU with annotation | 99.7 % / 0.80 |
 | Known-herd (closed-set) balanced accuracy | 0.887 |
 | Cross-burst rank-1 (same-session near-duplicates excluded) | 0.307 |
+| Rank-1 at 25 % JPEG quality (photo ≈ 3× smaller) | 0.959 |
+| Latency per muzzle: T4 GPU / 2-core CPU | 9.6 ms / 198 ms |
+| t-SNE silhouette (final vs CE baseline) | 0.212 vs 0.130 |
 
-The full 8-model ablation is in [`results/ablation_table.csv`](results/ablation_table.csv).
+The full 8-model ablation is in [`results/ablation_table.csv`](results/ablation_table.csv). The Week 4 results are in [`results/jpeg_robustness.csv`](results/jpeg_robustness.csv) and [`results/latency_cpu_gpu.csv`](results/latency_cpu_gpu.csv).
 
 ![Ablation: test rank-1 with 95 % CIs](figures/ablation_rank1_ci.png)
+
+![t-SNE of 128-d embeddings](figures/tsne_embeddings.png)
 
 ## Pipeline
 
@@ -46,8 +51,8 @@ smartphone photo ─► YOLOv5 muzzle detector ─► 300×300 square ROI ─►
 | [`src/mpala_data.py`](src/mpala_data.py) | `CattleMuzzleDataset` (per-animal folders), `ArrayDataset`, P×K sampler |
 | [`src/mpala_models.py`](src/mpala_models.py) | VGG16_BN / ResNet50 backbones; CE, triplet and BNNeck heads; WCE weights; batch-hard triplet loss |
 | [`src/mpala_eval.py`](src/mpala_eval.py) | Open-set retrieval, cross-burst, k-shot enrolment, verification (EER), bootstrap CIs |
-| [`results/`](results) | Ablation table, YOLO scores, curation funnel, split summary |
-| [`figures/`](figures) | EDA, preprocessing, YOLO, training-curve and ablation figures |
+| [`results/`](results) | Ablation table, YOLO scores, curation funnel, split summary, JPEG robustness, CPU/GPU latency |
+| [`figures/`](figures) | EDA, preprocessing, YOLO, training curves, ablation, JPEG, latency, t-SNE, ROC, Grad-CAM, demo |
 
 ## Reproducing
 
@@ -59,7 +64,7 @@ The seed is fixed at 42. Model weights and data are not stored in this repositor
 
 ## Team and task division
 
-| Module | Student A: Weldesenbet Zeray | Student B: [Partner name] |
+| Module | Student A: Weldesenbet Zeray | Student B: Samuel Abraha |
 | --- | --- | --- |
 | Week 1 | Field protocol, metadata/ID parsing, curation & EDA | `animal_id` splitter, leakage proof, PyTorch Dataset |
 | Week 2 | CLAHE + unsharp module and evaluation | YOLO ROI detector, 300×300 crops, VGG16_BN / ResNet50 baselines |

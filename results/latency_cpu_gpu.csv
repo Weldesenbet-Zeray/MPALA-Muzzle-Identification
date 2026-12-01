@@ -1,0 +1,7 @@
+device,model,params_M,size_MB,load_ms,model_ms_per_image,model_ms_sd,throughput_img_per_s,full_pipeline_ms_per_photo
+CPU (2 cores),VGG16_BN baseline,15.06,60.31,3372.37,623.52,173.35,1.60,761.14
+CPU (2 cores),ResNet50 baseline,24.63,98.84,636.58,228.41,42.97,4.38,423.92
+CPU (2 cores),ResNet50 final (BNNeck 128-d),23.79,95.47,920.70,198.42,19.74,5.04,454.48
+GPU (Tesla T4),VGG16_BN baseline,15.06,60.31,2137.42,19.12,0.59,52.31,138.75
+GPU (Tesla T4),ResNet50 baseline,24.63,98.84,611.72,9.21,0.60,108.53,88.42
+GPU (Tesla T4),ResNet50 final (BNNeck 128-d),23.79,95.47,622.66,9.57,1.43,104.45,137.87
