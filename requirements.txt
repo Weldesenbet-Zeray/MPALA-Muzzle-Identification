@@ -1,0 +1,14 @@
+# Colab already provides torch, torchvision, opencv-python, scikit-learn, pandas, matplotlib
+torch>=2.3
+torchvision>=0.18
+ultralytics>=8.3
+roboflow>=1.1
+opencv-python>=4.9
+scikit-learn>=1.4
+pandas>=2.0
+numpy>=1.26
+matplotlib>=3.8
+pillow>=10.0
+psutil
+pyyaml
+tqdm

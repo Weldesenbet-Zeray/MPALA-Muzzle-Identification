@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.pt
+*.pth
+*.npy
+*.tar
+data/
+roboflow_v*/
+mpala_clean/
+.env

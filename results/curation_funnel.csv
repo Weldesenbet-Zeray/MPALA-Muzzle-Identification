@@ -1,0 +1,7 @@
+stage,images,animals
+exported files,4994,243
+has a valid muzzle box,4423,243
+unambiguous animal_id,4396,243
+exact duplicates removed,4394,243
+quality filter (ROI),4364,243
+animals with >= 4 images,4360,241

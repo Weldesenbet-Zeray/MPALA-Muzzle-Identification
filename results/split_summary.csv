@@ -1,0 +1,5 @@
+split,animals,images,role
+train,144,2142,fitting
+known,143 (train animals),466,closed-set holdout only
+val,25,451,model selection (unseen animals)
+test,72,1301,final evaluation (unseen animals)
